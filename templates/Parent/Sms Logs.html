@@ -1,0 +1,118 @@
+
+{% extends 'Parent/aindex.html' %}
+
+{% block body %}
+    <body>
+  <style>
+    /* Make the body background white */
+    body {
+      background-color: #ffffff;
+    }
+
+    /* Adjust form padding and add a box shadow */
+    #form1 {
+      padding: 15px;
+      background-color: #ffffff;
+      border-radius: 12px; /* Slightly smaller border radius */
+      box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
+      max-width: 3000px;
+      margin: 20px auto;
+    }
+
+     h2 {
+      text-align: center; /* Center the text */
+      font-size: 24px; /* Adjust font size */
+      margin-bottom: 20px; /* Space below the title */
+    }
+
+    /* Table settings */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.table-bordered {
+      border: 2px solid #ddd;
+      border-radius: 12px; /* Slightly smaller border radius for table */
+      overflow: hidden;
+    }
+
+    /* Table cell settings */
+    table.table-bordered th,
+    table.table-bordered td {
+      padding: 10px; /* Reduced padding inside table cells */
+      text-align: left;
+      font-size: 14px; /* Smaller font size */
+    }
+
+    /* Table header style */
+    table.table-bordered th {
+      background-color: #f7f7f7;
+      font-weight: bold;
+      border-bottom: 2px solid #ddd;
+    }
+
+    /* Hover effect on table rows */
+    table.table-bordered tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    /* Button styling */
+    .btn-info {
+      background-color: #17a2b8;
+      border-color: #17a2b8;
+      color: white;
+      border-radius: 4px; /* Smaller border radius for the button */
+      padding: 6px 12px; /* Smaller padding for the button */
+      font-size: 14px; /* Smaller font size */
+      text-decoration: none;
+    }
+
+    /* Hover effect for button */
+    .btn-info:hover {
+      background-color: #138496;
+      border-color: #117a8b;
+    }
+  </style>
+
+ <form id="form1" name="form1" method="post" action="">
+  <table class="pull-left">
+    <tr>
+      <th>From</th>
+      <th> <input type="date" class="form-control" required  name="textfield" id="textfield" /></th>
+      <th></th>
+      <th>
+      <input type="date" name="textfield2" class="form-control" required  id="textfield2" /></th>
+      <th ><input type="submit" name="button" id="button" value="Search" class="btn btn-success" /></th>
+    </tr>
+  </table>
+<br>
+
+ <table class="table table-bordered">
+    <tr>
+      <th width="50px">Serial.NO</th>
+      <th>Date</th>
+      <th>Sms</th>
+      <th>time</th>
+      <th>Child details</th>
+      <th>Type</th>
+    </tr>
+
+      {% for i in data %}
+
+    <tr>
+      <td width="50px">{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.date }}</td>
+      <td>&nbsp;{{ i.sms }}</td>
+      <td>&nbsp;{{ i.time }}</td>
+      <td>&nbsp;{{ i.CHILDID.name }}<br>{{ i.CHILDID.phoneno }}</td>
+      <td> {{ i.type }}</td>
+
+    </tr>
+          {% endfor %}
+
+
+  </table>
+ </form>
+    </body>
+{% endblock %}

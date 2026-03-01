@@ -1,0 +1,64 @@
+
+{% extends 'Parent/aindex.html' %}
+
+{% block body %}
+
+{#{% extends "parent/parenthome.html" %}#}
+{#{% block body %}#}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Add Zone</h2>
+
+  <!-- Form Container -->
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <form method="post" action="/MyApp/addzone_post/">
+        {% csrf_token %}
+        <input type="hidden" required value="{{ data.id }}" name="pid">
+
+        <!-- Zone Input -->
+        <div class="form-group">
+          <label for="zonen">Zone</label>
+          <input type="text" class="form-control" id="zonen" name="zonen" required>
+        </div>
+
+        <!-- Day Selector -->
+        <div class="form-group">
+          <label for="day">Day</label>
+          <select name="day" class="form-control" id="day">
+            <option>Sunday</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+          </select>
+        </div>
+
+        <!-- Date Input -->
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" class="form-control" id="date" name="date" required>
+        </div>
+
+        <!-- From Time Input -->
+        <div class="form-group">
+          <label for="fromtime">From Time</label>
+          <input type="time" class="form-control" id="fromtime" name="fromtime" required>
+        </div>
+
+        <!-- To Time Input -->
+        <div class="form-group">
+          <label for="totime">To Time</label>
+          <input type="time" class="form-control" id="totime" name="totime" required>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-center">
+          <input type="submit" class="btn btn-outline-success" value="ADD">
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

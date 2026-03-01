@@ -1,0 +1,131 @@
+{% extends 'Parent/aindex.html' %}
+
+{% block body %}
+<style>
+
+    .review-form-container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .review-form-container h2 {
+        text-align: center;
+        color: #333;
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    table td {
+        padding: 12px;
+        font-size: 16px;
+        color: #555;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 16px;
+        box-sizing: border-box;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+    }
+
+    input[type="text"]:focus {
+        border-color: #66afe9;
+        outline: none;
+    }
+
+    input[type="submit"] {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 14px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #45a049;
+    }
+
+    .star-rating {
+        display: inline-block;
+        direction: rtl;
+    }
+
+    .star-rating input {
+        display: none;
+    }
+
+    .star-rating label {
+        font-size: 30px;
+        color: #ccc;
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+
+    .star-rating input:checked ~ label,
+    .star-rating input:hover ~ label,
+    .star-rating label:hover {
+        color: #ffcc00;
+    }
+
+    .star-rating input:checked {
+        color: #ffcc00;
+    }
+</style>
+
+<div class="review-form-container">
+    <h2>Submit Your Review</h2>
+
+    <form action="/MyApp/p_send_review_post/" method="post">
+        {% csrf_token %}
+        
+        <table>
+            <tr>
+                <td>Review</td>
+            </tr>
+            <tr>
+                <td><input type="text" name="review" placeholder="Write your review..." required></td>
+            </tr>
+
+            <tr>
+                <td>Rating</td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5">
+                        <label for="star5">&#9733;</label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4">&#9733;</label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3">&#9733;</label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2">&#9733;</label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1">&#9733;</label>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <input type="submit" value="Submit Review">
+    </form>
+</div>
+{% endblock %}

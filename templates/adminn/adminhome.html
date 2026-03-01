@@ -1,0 +1,130 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Title</title>#}
+{#</head>#}
+{#<body>#}
+{#<h1>Admin home</h1>#}
+{#<a href="/MyApp/changepassword">change password</a><br>#}
+{#<a href="/MyApp/Reviewapp/">Review app</a><br>#}
+{#<a href="/MyApp/Viewblockparent">view block parent</a><br>#}
+{#<a href="/MyApp/Viewunblockparent">view unblock parent</a><br>#}
+{#<a href="/MyApp/Viewregisteredparent">view register parent</a><br>#}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Home</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 30px 0;
+            color: #333;
+        }
+
+        /* Navigation Bar Styles */
+        .navbar {
+            background-color: #FF416C;
+            width: 100%;
+            padding: 10px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 18px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            /* Remove square outline */
+            border: none;
+            outline: none;
+        }
+
+        .navbar a:hover {
+            background-color: transparent; /* Remove background on hover */
+            color: #ffffff; /* Hover text color */
+            text-shadow: 0 0 10px #ffffff, 0 0 20px #FF4B2B, 0 0 30px #ffffff;
+            transform: scale(1.1); /* Slight increase in size */
+        }
+
+        /* Body Content Styles */
+        .content {
+            padding: 20px;
+            max-width: 1200px;
+            width: 100%;
+            background-color: white;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .content a {
+            display: block;
+            color: #007BFF;
+            font-size: 18px;
+            margin: 10px 0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .content a:hover {
+            color: #0056b3;
+        }
+
+        /* Footer Styles */
+        footer {
+            margin-top: 30px;
+            padding: 20px 0;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="/MyApp/adminhome">Home</a>
+
+               <a href="/MyApp/Viewregisteredparent">View Registered Parents</a>
+        <a href="/MyApp/Viewblockparent">View Blocked Parents</a>
+
+         <a href="/MyApp/Reviewapp/">Reviews</a>
+          <a href="/MyApp/changepassword">Change Password</a>
+        <a href="/MyApp/login/">Logout</a>
+    </div>
+
+    <div class="content">
+       {% block body %}
+
+
+
+        {% endblock %}
+    </div>
+
+</body>
+</html>

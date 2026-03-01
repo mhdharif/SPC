@@ -1,0 +1,44 @@
+{% extends "adminn/adminhome.html" %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="">
+  <table  class="table table-bordered">
+    <tr>
+      <th colspan="5" scope="col"><label for="textfield"></label>
+      <input type="text" name="textfield" id="textfield" /></th>
+      <th colspan="3" scope="col"><input type="submit" name="button" id="button" value="Search" /></th>
+    </tr>
+  </table>
+
+<br>
+?
+    <tr>
+      <th width="126">Serial.NO</th>
+      <th width="51">Name</th>
+      <th width="65">DOB</th>
+      <th width="91">Gender</th>
+      <th width="56">Place</th>
+      <th width="54">Post</th>
+      <th width="42">Pin</th>
+      <th width="101">District</th>
+    </tr>
+
+    {% for i in data %}
+    <tr>
+      <td width="50px">{{ forloop.counter }}</td>
+      <td>{{ i.name }} </td>
+      <td>{{ i.dob }}</td>
+      <td>{{ i.gender }}</td>
+      <td>{{ i.place }}</td>
+      <td>{{ i.post }}</td>
+      <td>{{ i.pin }} </td>
+      <td>{{ i.district }} </td>
+
+
+    </tr>
+      {% endfor %}
+
+  </table>
+</form>
+
+
+{% endblock %}

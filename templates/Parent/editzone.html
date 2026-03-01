@@ -1,0 +1,36 @@
+
+{% extends 'Parent/aindex.html' %}
+
+{% block body %}
+<div class="container">
+<div class="row">
+    <div class="col-lg-6 m-auto">
+        <form method="post" action="/MyApp/editzone_post/">
+    {% csrf_token %}
+    Zone<input type="text" required class="form-control" value="{{ data.place }}" name="zonen"><br>
+    <input type="hidden" value="{{ data.id }}" name="zid">
+
+       Day<select name="day" class="form-control">
+            <option hidden>{{ data.day }}</option>
+            <option>Sunday</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+        </select><br>
+    Date<input type="date" class="form-control" name="date" value="{{ data.date }}"><br>
+    Fromtime<input type="text" class="form-control" name="fromtime" value="{{ data.fromtime }}"><br>
+    Totime<input type="text" class="form-control" name="totime" value="{{ data.totime }}"><br>
+
+
+
+    <input type="submit" class="btn btn-outline-success" value="Edit"><br>
+
+</form>
+</div>
+</div>
+</div>
+
+{% endblock %}

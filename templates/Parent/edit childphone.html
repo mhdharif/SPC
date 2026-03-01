@@ -1,0 +1,160 @@
+{##}
+{#{% extends 'Parent/aindex.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{#<form id="form4" name="form4" method="post" action="/MyApp/child_phone_edit_post/">#}
+{#    {% csrf_token %}#}
+{#<table class="table table-bordered">#}
+{#    <input type="hidden" name="id" value="{{ data.id }}">#}
+{#  <tr>#}
+{#    <th scope="row">Name</th>#}
+{#    <td><input type="text" name="textfield" id="textfield" value="{{ data.name }}" /></td>#}
+{#  </tr>#}
+{#  <tr>#}
+{#    <th scope="row">Phone Number</th>#}
+{#    <td><input type="text" name="textfield2" id="textfield2" value="{{ data.phoneno }}"/></td>#}
+{#  </tr>#}
+{#    <tr>#}
+{#    <th scope="row">IMEI Number</th>#}
+{#    <td><input type="text" name="textfield3" id="textfield2" value="{{ data.imeino }}"/></td>#}
+{#  </tr>#}
+{# <tr>#}
+{#      <td>Dob</td>#}
+{#      <td>#}
+{#      <input type="date" name="textfield4" value="{{ data.dob }}" class="form-control" required id="textfield4" /></td>#}
+{#    </tr>#}
+{#  <tr>#}
+{#    <th scope="row">#}
+{#    </th>#}
+{#    <td><input type="submit" value="UPDATE" class="btn btn-success"/></td>#}
+{#  </tr>#}
+{#</table></form>#}
+{#{% endblock %}#}
+
+{% extends 'Parent/aindex.html' %}
+
+{% block body %}
+
+<style>
+    /* Make the body background white */
+    body {
+      background-color: #ffffff;
+    }
+
+    /* Adjust form padding and add a box shadow */
+    #form4 {
+      padding: 15px;
+      background-color: #ffffff;
+      border-radius: 12px; /* Slightly smaller border radius */
+      box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
+      max-width: 1000px;
+      margin: 20px auto;
+    }
+
+    h2 {
+      text-align: center; /* Center the text */
+      font-size: 24px; /* Adjust font size */
+      margin-bottom: 20px; /* Space below the title */
+    }
+
+    /* Table settings */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.table-bordered {
+      border: 2px solid #ddd;
+      border-radius: 12px; /* Slightly smaller border radius for table */
+      overflow: hidden;
+    }
+
+    /* Table cell settings */
+    table.table-bordered th,
+    table.table-bordered td {
+      padding: 10px; /* Reduced padding inside table cells */
+      text-align: left;
+      font-size: 14px; /* Smaller font size */
+    }
+
+    /* Table header style */
+    table.table-bordered th {
+      background-color: #f7f7f7;
+      font-weight: bold;
+      border-bottom: 2px solid #ddd;
+    }
+
+    /* Hover effect on table rows */
+    table.table-bordered tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    /* Button styling */
+    .btn-info {
+      background-color: #17a2b8;
+      border-color: #17a2b8;
+      color: white;
+      border-radius: 4px; /* Smaller border radius for the button */
+      padding: 6px 12px; /* Smaller padding for the button */
+      font-size: 14px; /* Smaller font size */
+      text-decoration: none;
+    }
+
+    /* Hover effect for button */
+    .btn-info:hover {
+      background-color: #138496;
+      border-color: #117a8b;
+    }
+
+    .btn-success {
+      background-color: #28a745;
+      border-color: #28a745;
+      color: white;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 14px;
+    }
+
+    .btn-success:hover {
+      background-color: #218838;
+      border-color: #1e7e34;
+    }
+
+    /* Additional custom styling */
+    .form-control {
+      border-radius: 4px; /* Smaller radius for inputs */
+      padding: 8px;
+    }
+</style>
+
+<form id="form4" name="form4" method="post" action="/MyApp/child_phone_edit_post/">
+    {% csrf_token %}
+    <table class="table table-bordered">
+        <input type="hidden" name="id" value="{{ data.id }}">
+        <tr>
+            <th scope="row">Name</th>
+            <td><input type="text" name="textfield" id="textfield" value="{{ data.name }}" class="form-control" /></td>
+        </tr>
+        <tr>
+            <th scope="row">Phone Number</th>
+            <td><input type="text" name="textfield2" id="textfield2" value="{{ data.phoneno }}" class="form-control" /></td>
+        </tr>
+        <tr>
+            <th scope="row">IMEI Number</th>
+            <td><input type="text" name="textfield3" id="textfield3" value="{{ data.imeino }}" class="form-control" /></td>
+        </tr>
+        <tr>
+            <td>Dob</td>
+            <td>
+                <input type="date" name="textfield4" value="{{ data.dob }}" class="form-control" required id="textfield4" />
+            </td>
+        </tr>
+        <tr>
+            <th scope="row"></th>
+            <td><input type="submit" value="UPDATE" class="btn btn-success" /></td>
+        </tr>
+    </table>
+</form>
+
+{% endblock %}

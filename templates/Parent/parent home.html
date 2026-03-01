@@ -1,0 +1,155 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Title</title>#}
+{#</head>#}
+{#<body>#}
+{##}
+{##}
+{#<a href="/MyApp/p_change_password/">change password</a><br>#}
+{#<a href="/MyApp/p_view_profile/">view profile</a><br>#}
+{#<a href="/MyApp/p_child_phone_registration/">child phone registration</a><br>#}
+{#<a href="/MyApp/p_view_call_logs/">view call logs</a><br>#}
+{#<a href="/MyApp/p_view_sms_logs/">view sms logs</a><br>#}
+{#<a href="/MyApp/p_view_contact_logs/">view contact logs</a><br>#}
+{#<a href="/MyApp/p_view_event/">view event</a><br>#}
+{#<a href="/MyApp/p_view_location_history/">view location history</a><br>#}
+{#<a href="/MyApp/p_control_phone/">control phone</a><br>#}
+{#<a href="/MyApp/p_send_review/">send review</a><br>#}
+{#<a href="/MyApp/p_view_phone/">view phone</a><br>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Home</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9; /* Light background color */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh; /* Full screen */
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #333;
+            margin-top: 50px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* Navigation Bar Styles */
+        .navbar {
+            background-color: #007BFF; /* Blue background for the navbar */
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 18px;
+            display: inline-block;
+            margin: 0 10px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar a:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            color: #ffffff;
+            border-color: #ffffff; /* White border on hover */
+            transform: scale(1.05);
+        }
+
+        /* Content Section Styles */
+        .content {
+            padding: 20px;
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .content a {
+            display: block;
+            color: #007BFF;
+            font-size: 18px;
+            margin: 10px 0;
+            text-decoration: none;
+            padding: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .content a:hover {
+            color: #0056b3;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 15px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .navbar a {
+                font-size: 16px;
+                padding: 10px 15px;
+            }
+            .content a {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+{#        <a href="/MyApp/p_change_password/">Change Password</a>#}
+{#        <a href="/MyApp/p_view_profile/">View Profile</a>#}
+{#        <a href="/MyApp/p_child_phone_registration/">Child Phone Registration</a>#}
+{#        <a href="/MyApp/p_view_call_logs/">View Call Logs</a>#}
+{#        <a href="/MyApp/p_view_sms_logs/">View SMS Logs</a>#}
+{#        <a href="/MyApp/p_view_contact_logs/">View Contact Logs</a>#}
+{#        <a href="/MyApp/p_view_event/">View Event</a>#}
+{#        <a href="/MyApp/p_view_location_history/">View Location History</a>#}
+{#        <a href="/MyApp/p_control_phone/">Control Phone</a>#}
+{#        <a href="/MyApp/p_send_review/">Send Review</a>#}
+{#        <a href="/MyApp/p_view_phone/">View Phone</a>#}
+        <a href="/MyApp/login/">Logout</a>
+    </div>
+
+    <!-- Main Content Section -->
+    <div class="content">
+        <h1>Welcome to Your Parent Dashboard</h1>
+        <p>Here you can access and manage various features related to your child’s phone usage. Use the links above to get started.</p>
+    </div>
+
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+
+{% extends 'Parent/aindex.html' %}
+
+{% block body %}
+ <form id="form1" name="form1" method="post" action="">
+  <table class="table table-bordered">
+    <tr>
+      <th>Sno</th>
+      <th>Date</th>
+      <th>Longitute</th>
+      <th>Latitude</th>
+      <th>Place</th>
+      <th></th>
+    </tr>
+
+      {% for i in data %}
+    <tr>
+      <td width="50px">{{ forloop.counter }}</td>
+      <td>{{ i.date }}</td>
+      
+      <td>&nbsp;{{ i.logtitude }}</td>
+      <td>&nbsp;{{ i.latitude }}</td>
+      <td>&nbsp;{{ i.place }}</td>
+    <td width="50px">
+        <a class="btn btn-success" href="http://www.maps.google.com?q={{ i.latitude }},{{ i.logitude }}">Goto Map</a>
+    </td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends "adminn/adminhome.html" %}
+{% block body %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review App</title>
+    <style>
+
+
+
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 20px;
+        }
+
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .form-row input[type="date"] {
+            padding: 10px;
+            width: 48%;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        .form-row input[type="submit"] {
+            padding: 10px 20px;
+            border: none;
+            background-color: #FF416C;
+            color: white;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-row input[type="submit"]:hover {
+            background-color: #FF4B2B;
+        }
+
+
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        table th {
+            background-color: #FF416C;
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        table tr:hover {
+            background-color: #e2e2e2;
+        }
+
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-row input[type="date"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .form-row input[type="submit"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Reviews</h2>
+
+
+        <form id="form1" name="form1" method="post" action="/MyApp/Reviewapp_post/">
+            {% csrf_token %}
+            <div class="form-row" style="width:500px;">
+                <div>
+                    <label for="textfield">From</label>
+                    <input type="date" name="textfield" id="textfield" />
+                </div>
+                <div>
+                    <label for="textfield2">To</label>
+                    <input type="date" name="textfield2" id="textfield2" />
+                </div>
+                <div>
+                    <input type="submit" name="button" id="button" value="Search" />
+                </div>
+            </div>
+        </form>
+
+
+        <table>
+            <thead>
+                <tr>
+                    <th>SNo.</th>
+                    <th>Date</th>
+                    <th>Parent</th>
+                    <th>Review</th>
+                    <th>Rating</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td width="50px">{{ forloop.counter }}</td>
+                    <td width="120px">{{ i.date }}</td>
+                    <td>{{ i.USERID.name }}</td>
+                    <td>{{ i.review }}</td>
+                    <td>{{ i.rating }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
+
+{% endblock %}
+

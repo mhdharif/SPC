@@ -1,0 +1,259 @@
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{##}
+{#  <style>#}
+{#    /* Make the body background white */#}
+{#    body {#}
+{#      background-color: #ffffff;#}
+{#    }#}
+{##}
+{#    /* Adjust form padding and add a box shadow */#}
+{#    #form1 {#}
+{#      padding: 15px;#}
+{#      background-color: #ffffff;#}
+{#      border-radius: 12px; /* Slightly smaller border radius */#}
+{#      box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);#}
+{#      max-width: 3000px;#}
+{#      margin: 20px auto;#}
+{#    }#}
+{##}
+{#     h2 {#}
+{#      text-align: center; /* Center the text */#}
+{#      font-size: 24px; /* Adjust font size */#}
+{#      margin-bottom: 20px; /* Space below the title */#}
+{#    }#}
+{##}
+{#    /* Table settings */#}
+{#    table {#}
+{#      width: 100%;#}
+{#      border-collapse: collapse;#}
+{#    }#}
+{##}
+{#    table.table-bordered {#}
+{#      border: 2px solid #ddd;#}
+{#      border-radius: 12px; /* Slightly smaller border radius for table */#}
+{#      overflow: hidden;#}
+{#    }#}
+{##}
+{#    /* Table cell settings */#}
+{#    table.table-bordered th,#}
+{#    table.table-bordered td {#}
+{#      padding: 10px; /* Reduced padding inside table cells */#}
+{#      text-align: left;#}
+{#      font-size: 14px; /* Smaller font size */#}
+{#    }#}
+{##}
+{#    /* Table header style */#}
+{#    table.table-bordered th {#}
+{#      background-color: #f7f7f7;#}
+{#      font-weight: bold;#}
+{#      border-bottom: 2px solid #ddd;#}
+{#    }#}
+{##}
+{#    /* Hover effect on table rows */#}
+{#    table.table-bordered tr:hover {#}
+{#      background-color: #f9f9f9;#}
+{#    }#}
+{##}
+{#    /* Button styling */#}
+{#    .btn-info {#}
+{#      background-color: #17a2b8;#}
+{#      border-color: #17a2b8;#}
+{#      color: white;#}
+{#      border-radius: 4px; /* Smaller border radius for the button */#}
+{#      padding: 6px 12px; /* Smaller padding for the button */#}
+{#      font-size: 14px; /* Smaller font size */#}
+{#      text-decoration: none;#}
+{#    }#}
+{##}
+{#    /* Hover effect for button */#}
+{#    .btn-info:hover {#}
+{#      background-color: #138496;#}
+{#      border-color: #117a8b;#}
+{#    }#}
+{#  </style>#}
+{#{% extends 'Parent/aindex.html' %}#}
+{##}
+{#{% block body %}#}
+{##}
+{##}
+{# <form id="form1" name="form1" method="post" action="/MyApp/p_view_phone_post/#abc">#}
+{# {% csrf_token %}#}
+{#  <table class="pull-left">#}
+{#    <tr>#}
+{#      <th width="300" scope="col">#}
+{#      <input type="text" class="form-control" name="numbr" id="textfield2" placeholder="Search phone number"/></th>#}
+{#      <th width="116" scope="col"><input type="submit" name="button" id="button" value="Sreach" class="btn btn-primary"/></th>#}
+{#    </tr>#}
+{#  </table>#}
+{# <br>#}
+{#    <table class="table table-bordered">#}
+{##}
+{#    <tr>#}
+{#      <td>Serial.NO</td>#}
+{#      <td>name</td>#}
+{#      <td>Dob</td>#}
+{#      <td>Phoneno</td>#}
+{#      <td>imeino</td>#}
+{#        <td colspan="8"></td>#}
+{##}
+{#    </tr>#}
+{#      {% for i in data %}#}
+{#    <tr>#}
+{#      <td>{{ forloop.counter }}</td>#}
+{#      <td>{{ i.name }} </td>#}
+{#      <td>{{ i.dob }} </td>#}
+{#      <td>{{ i.phoneno }}</td>#}
+{#      <td>{{ i.imeino }}</td>#}
+{#    <td width="50px"><a href="/MyApp/p_view_call_logs/{{ i.id }}" class="btn btn-success">Calls</a> </td>#}
+{#    <td width="50px"><a href="/MyApp/p_view_sms_logs/{{ i.id }}" class="btn btn-success">Sms</a> </td>#}
+{#    <td width="50px"><a href="/MyApp/p_view_location_history/{{ i.id }}" class="btn btn-success">Location</a> </td>#}
+{#    <td width="50px"><a href="/MyApp/p_view_contact_logs/{{ i.id }}" class="btn btn-success">Conatct</a> </td>#}
+{#    <td width="50px"><a href="/MyApp/p_view_event/{{ i.id }}" class="btn btn-success">Evnt</a> </td>#}
+{#    <td width="50px"><a href="/MyApp/addzone/{{ i.id }}" class="btn btn-success">AddZone</a> </td>#}
+{#    <td width="50px"><a href="/MyApp/viewzone/{{ i.id }}" class="btn btn-success">VIewZone</a> </td>#}
+{##}
+{#    <td width="50px"><a href="/MyApp/edit_childphone/{{ i.id }}" class="btn btn-success">Edit</a> <br><br>#}
+{#        <a class="btn btn-danger" href="/MyApp/delete_child_phone/{{ i.id }}" onclick="return confirm('Are You Sure')">Delete</a> </td>#}
+{#    </tr>#}
+{#      {% endfor %}#}
+{#  </table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+{##}
+{#</body>#}
+
+{% extends 'Parent/aindex.html' %}
+
+
+{% block body %}
+
+<form id="form1" name="form1" method="post" action="/MyApp/p_view_phone_post/#abc">
+  {% csrf_token %}
+  <table class="pull-left">
+    <tr>
+      <th width="300" scope="col">
+        <input type="text" class="form-control" name="numbr" id="textfield2" placeholder="Search phone number"/>
+      </th>
+      <th width="116" scope="col">
+        <input type="submit" name="button" id="button" value="Search" class="btn btn-primary"/>
+      </th>
+    </tr>
+  </table>
+  <br>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <td>Serial.NO</td>
+        <td>Name</td>
+        <td>Dob</td>
+        <td>PhoneNo</td>
+        <td>IMEI No</td>
+        <td colspan="8"></td>
+      </tr>
+    </thead>
+    <tbody>
+      <style>
+    /* Make the body background white */
+    body {
+      background-color: #ffffff;
+    }
+
+    /* Adjust form padding and add a box shadow */
+    #form1 {
+      padding: 15px;
+      background-color: #ffffff;
+      border-radius: 12px; /* Slightly smaller border radius */
+      box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
+      max-width: 3000px;
+      margin: 20px auto;
+    }
+
+     h2 {
+      text-align: center; /* Center the text */
+      font-size: 24px; /* Adjust font size */
+      margin-bottom: 20px; /* Space below the title */
+    }
+
+    /* Table settings */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table.table-bordered {
+      border: 2px solid #ddd;
+      border-radius: 12px; /* Slightly smaller border radius for table */
+      overflow: hidden;
+    }
+
+    /* Table cell settings */
+    table.table-bordered th,
+    table.table-bordered td {
+      padding: 10px; /* Reduced padding inside table cells */
+      text-align: left;
+      font-size: 14px; /* Smaller font size */
+    }
+
+    /* Table header style */
+    table.table-bordered th {
+      background-color: #f7f7f7;
+      font-weight: bold;
+      border-bottom: 2px solid #ddd;
+    }
+
+    /* Hover effect on table rows */
+    table.table-bordered tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    /* Button styling */
+    .btn-info {
+      background-color: #17a2b8;
+      border-color: #17a2b8;
+      color: white;
+      border-radius: 4px; /* Smaller border radius for the button */
+      padding: 6px 12px; /* Smaller padding for the button */
+      font-size: 14px; /* Smaller font size */
+      text-decoration: none;
+    }
+
+    /* Hover effect for button */
+    .btn-info:hover {
+      background-color: #138496;
+      border-color: #117a8b;
+    }
+  </style>
+      {% for i in data %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ i.name }} </td>
+        <td>{{ i.dob }} </td>
+        <td>{{ i.phoneno }}</td>
+        <td>{{ i.imeino }}</td>
+        <td width="50px"><a href="/MyApp/p_view_call_logs/{{ i.id }}" class="btn btn-success btn-sm">Calls</a> </td>
+        <td width="50px"><a href="/MyApp/p_view_sms_logs/{{ i.id }}" class="btn btn-success btn-sm">SMS</a> </td>
+        <td width="50px"><a href="/MyApp/p_view_location_history/{{ i.id }}" class="btn btn-success btn-sm">Location</a> </td>
+        <td width="50px"><a href="/MyApp/p_view_contact_logs/{{ i.id }}" class="btn btn-success btn-sm">Contact</a> </td>
+        <td width="50px"><a href="/MyApp/p_view_event/{{ i.id }}" class="btn btn-success btn-sm">Event</a> </td>
+        <td width="50px"><a href="/MyApp/addzone/{{ i.id }}" class="btn btn-success btn-sm">AddZone</a> </td>
+        <td width="50px"><a href="/MyApp/viewzone/{{ i.id }}" class="btn btn-success btn-sm">ViewZone</a> </td>
+        <td width="50px">
+          <a href="/MyApp/edit_childphone/{{ i.id }}" class="btn btn-success btn-sm">Edit</a> <br><br>
+          <a class="btn btn-danger btn-sm" href="/MyApp/delete_child_phone/{{ i.id }}" onclick="return confirm('Are You Sure')">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</form>
+
+{% endblock %}
