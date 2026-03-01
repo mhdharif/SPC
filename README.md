@@ -1,0 +1,1 @@
+**TRACO – The Tracking App** is a parental monitoring application designed to provide real-time insights into children’s phone activity. The app features live location tracking, usage analytics, and safety notifications, helping parents monitor digital behavior and ensure device safety through a simple and user-friendly interface.
